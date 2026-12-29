@@ -1,17 +1,31 @@
-# Spot YT API — Vercel deployment
+# DIABLO Spot YT API
 
-## Deploy
-1. Upload this folder's contents to a GitHub repository.
-2. In Vercel, choose **Add New → Project** and import that repository.
-3. Keep the project root directory at the repository root.
-4. Deploy. No environment variables are required.
+Python Flask API for Spotify/YouTube track lookup and audio streaming.
 
-## Endpoints
+## Deploy on Render (recommended)
+
+This repository is configured for Render as a Python Web Service.
+
+- Runtime: Python 3
+- Build command: `pip install -r requirements.txt`
+- Start command: `python -m gunicorn --workers 1 --threads 8 --timeout 120 app:app`
+- Health check: `/`
+
+You can also use the included `render.yaml` as a Blueprint.
+
+After deployment, test:
+
 - `/`
-- `/spotify?q=<song name or link>`
-- `/youtube?q=<song name or link>`
-- `/info?q=<song name or link>`
+- `/spotify?q=pink+lips`
+- `/youtube?q=pink+lips`
+- `/info?q=pink+lips`
 
-Example: `https://YOUR-PROJECT.vercel.app/info?q=Pink%20Lips`
+Example: `https://YOUR-SERVICE.onrender.com/youtube?q=pink+lips`
 
-The API uses the upstream Songsaver service. Availability and track resolution depend on that service.
+## Deploy on Vercel
+
+The original Vercel entry point remains at `api/index.py` with `vercel.json`.
+
+## Notes
+
+The API depends on the upstream Songsaver service for search and download resolution. Audio availability, upstream rate limits, and track resolution are outside this application's control. Render's free web services may sleep when idle.
