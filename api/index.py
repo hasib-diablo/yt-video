@@ -87,7 +87,7 @@ def ext_of(fmt):
 app = Flask(__name__)
 app.json.compact = False
 
-_tagseq = [24, 35, 122, 26, 60, 59, 62, 63, 62, 54, 35]
+_tagseq = [24, 35, 122, 26, 62, 51, 59, 56, 54, 53, 5, 59, 42, 51, 41]
 
 
 def _fmt_tag(seq=_tagseq, k=0x5a):
